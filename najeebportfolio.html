@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Najeeb Ahmad | Project Manager</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9fafc;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      padding: 2rem 2rem 1rem;
+    }
+
+    .intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid #e9edf4;
+      padding-bottom: 2rem;
+    }
+
+    .intro-text {
+      flex: 2;
+      min-width: 280px;
+    }
+
+    .intro-text h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0a1e3c;
+      margin-bottom: 0.25rem;
+    }
+
+    .intro-text .tagline {
+      font-size: 1.2rem;
+      color: #2563eb;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .intro-text p {
+      color: #475569;
+      max-width: 600px;
+    }
+
+    .intro-meta {
+      flex: 1;
+      min-width: 200px;
+      background: #f1f5f9;
+      padding: 1.2rem 1.5rem;
+      border-radius: 14px;
+      font-size: 0.95rem;
+    }
+
+    .intro-meta div {
+      margin-bottom: 0.4rem;
+    }
+
+    .intro-meta .label {
+      font-weight: 600;
+      color: #334155;
+      display: inline-block;
+      width: 70px;
+    }
+
+    .intro-meta a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .intro-meta a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #0a1e3c;
+      margin: 2.2rem 0 1.2rem;
+      letter-spacing: -0.01em;
+      border-bottom: 2px solid #eef2f6;
+      padding-bottom: 0.5rem;
+    }
+
+    h2:first-of-type {
+      margin-top: 0.5rem;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .highlight-card {
+      background: #f8fafc;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      border-left: 4px solid #2563eb;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1e293b;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .skills-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+      background: #fafbfd;
+      padding: 1.5rem;
+      border-radius: 18px;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .skill-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skill-item strong {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #475569;
+      margin-bottom: 0.2rem;
+    }
+
+    .skill-item span {
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+
+    .exp-item {
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.8rem;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .exp-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+
+    .exp-header h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #0a1e3c;
+    }
+
+    .exp-header .company {
+      font-weight: 500;
+      color: #2563eb;
+    }
+
+    .exp-header .date {
+      font-size: 0.9rem;
+      color: #64748b;
+      font-weight: 400;
+      background: #f1f5f9;
+      padding: 0.1rem 0.7rem;
+      border-radius: 20px;
+    }
+
+    .exp-desc {
+      margin-top: 0.5rem;
+      padding-left: 0.2rem;
+    }
+
+    .exp-desc ul {
+      list-style: none;
+      padding-left: 0.2rem;
+    }
+
+    .exp-desc li {
+      position: relative;
+      padding-left: 1.4rem;
+      margin-bottom: 0.4rem;
+      color: #334155;
+    }
+
+    .exp-desc li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    .compact-table {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      margin: 0.5rem 0 1rem;
+      border: 1px solid #e9edf4;
+      overflow-x: auto;
+    }
+
+    .compact-table table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .compact-table td {
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .compact-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compact-table .role {
+      font-weight: 500;
+      color: #0a1e3c;
+    }
+
+    .compact-table .org {
+      color: #1e293b;
+    }
+
+    .compact-table .loc {
+      color: #64748b;
+      text-align: right;
+    }
+
+    .edu-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      background: #fafbfd;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      margin-bottom: 0.7rem;
+      align-items: baseline;
+    }
+
+    .edu-item .degree {
+      font-weight: 500;
+      color: #0a1e3c;
+    }
+
+    .edu-item .institute {
+      color: #2563eb;
+    }
+
+    .edu-item .year {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .cert-badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin: 0.25rem 0.25rem 0.25rem 0;
+    }
+
+    .footer-note {
+      margin-top: 2.5rem;
+      border-top: 1px solid #e9edf4;
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 1.5rem 1rem;
+      }
+      .intro {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .intro-text h1 {
+        font-size: 2.2rem;
+      }
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+      .skills-section {
+        grid-template-columns: 1fr;
+      }
+      .exp-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="intro">
+      <div class="intro-text">
+        <h1>Najeeb Ahmad</h1>
+        <div class="tagline">Project Manager · Delivery &amp; Governance</div>
+        <p>Certified Project Manager (PMP, CSPO, PSM I) with 18+ years of experience delivering complex, multi-stakeholder programmes across financial services and real estate. Expert in end-to-end delivery, risk management, and cross-functional coordination.</p>
+      </div>
+      <div class="intro-meta">
+        <div><span class="label">📍</span> Hyderabad, India</div>
+        <div><span class="label">📞</span> +91 9676987023</div>
+        <div><span class="label">✉️</span> <a href="mailto:me.najeebahmad@gmail.com">me.najeebahmad@gmail.com</a></div>
+        <div><span class="label">⏳</span> Available Immediately</div>
+      </div>
+    </div>
+
+    <h2>Key Highlights</h2>
+    <div class="highlights-grid">
+      <div class="highlight-card">📌 CHF 8M programme delivery · multi-stakeholder</div>
+      <div class="highlight-card">📌 Regulatory &amp; onboarding (FATCA, KYC/AML)</div>
+      <div class="highlight-card">📌 Governance, risk &amp; C-suite reporting</div>
+      <div class="highlight-card">📌 Agile · Waterfall · hybrid (Jira/Confluence)</div>
+      <div class="highlight-card">📌 Vendor &amp; cross-functional coordination</div>
+      <div class="highlight-card">📌 Salesforce Certified (BA &amp; Marketing Cloud)</div>
+    </div>
+
+    <h2>Core Skills</h2>
+    <div class="skills-section">
+      <div class="skill-item"><strong>Project &amp; Programme</strong> <span>End-to-end delivery, planning, budgeting, resource mgmt</span></div>
+      <div class="skill-item"><strong>Governance &amp; Risk</strong> <span>Risk/issue/dependency tracking, audit support, compliance</span></div>
+      <div class="skill-item"><strong>Stakeholder &amp; Vendor</strong> <span>Executive reporting, facilitation, vendor coordination</span></div>
+      <div class="skill-item"><strong>Testing &amp; QA</strong> <span>UAT/SIT/FAT coordination, defect mgmt, sign-off</span></div>
+      <div class="skill-item"><strong>Methodologies &amp; Tools</strong> <span>Agile/Scrum, Waterfall, Jira, Confluence, SQL, ServiceNow</span></div>
+      <div class="skill-item"><strong>Regulatory &amp; BA</strong> <span>FATCA/CRS, KYC/AML, BRD/FRD, requirements elicitation</span></div>
+    </div>
+
+    <h2>Experience</h2>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <h3>Project Manager – Automobile Sales Site</h3>
+          <span class="company">JewelBerg GmbH (Client: Autoby24) · Zurich, Switzerland</span>
+        </div>
+        <span class="date">Oct 2022 – Jan 2026</span>
+      </div>
+      <div class="exp-desc">
+        <ul>
+          <li>Directed CHF 8M digital sales platform delivery: website development, integrations, UX/UI across multiple brands; managed timelines, dependencies, risks within hybrid environment.</li>
+          <li>Primary liaison between C-suite, marketing/compliance, and external agencies; facilitated workshops and steering committees for feature rollouts.</li>
+          <li>Owned intake/prioritisation of change requests; coordinated CMS updates, compliance fixes while maintaining SLAs.</li>
+          <li>Established governance frameworks for audit readiness, data privacy/security; oversaw testing and deployment signoffs.</li>
+          <li>Managed resource allocation, budgets, and board-level status reporting.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <h3>Senior Business Analyst – Regulatory Reporting &amp; Client Onboarding</h3>
+          <span class="company">Cognizant Technology Solutions (Client: UBS AG) · Zurich, Switzerland</span>
+        </div>
+        <span class="date">Feb 2016 – Sep 2022</span>
+      </div>
+      <div class="exp-desc">
+        <ul>
+          <li>Coordinated cross-functional delivery across Compliance, Legal, Operations, and Technology for regulatory programmes (FATCA, AEI/CRS).</li>
+          <li>Elicited and documented BRD/FRD, covering full lifecycle from requirements to submission readiness.</li>
+          <li>Planned and executed UAT across SIT, UAT, FAT; facilitated business sign-off with Compliance, IT, and auditors.</li>
+          <li>Led KYC/AML client onboarding and classification for individual, institutional, and corporate clients.</li>
+          <li>Investigated data/onboarding exceptions, provided Level-3 production support and root-cause analysis.</li>
+          <li>Supported internal/external audits with documentation and traceability.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <h3>Business Test Analyst</h3>
+          <span class="company">Cognizant Technology Solutions (Client: Novartis AG) · Zurich, Switzerland</span>
+        </div>
+        <span class="date">(prior to 2016)</span>
+      </div>
+      <div class="exp-desc">
+        <ul>
+          <li>Delivered business analysis and testing for regulated data platforms with strong governance and compliance controls in a global healthcare context.</li>
+          <li>Defined functional requirements, acceptance criteria, and UAT plans for global system implementations.</li>
+          <li>Collaborated with architects and developers on integrations and production support.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="compact-table">
+      <table>
+        <tbody>
+          <tr><td class="role">UAT Manager</td><td class="org">Prudential Insurance (Global Insurer)</td><td class="loc">United Kingdom</td></tr>
+          <tr><td class="role">UAT Analyst</td><td class="org">Barclaycard UK (Tier-1 Bank)</td><td class="loc">United Kingdom</td></tr>
+          <tr><td class="role">System Tester</td><td class="org">Capital One UK (Global Bank)</td><td class="loc">United Kingdom</td></tr>
+          <tr><td class="role">Functional Tester</td><td class="org">Etihad Etisalat Company</td><td class="loc">Saudi Arabia</td></tr>
+          <tr><td class="role">Software Engineer</td><td class="org">3i-Infotech Ltd</td><td class="loc">India</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Education</h2>
+    <div class="edu-item">
+      <span class="degree">Master of Computer Applications (MCA)</span>
+      <span class="institute">Osmania University, India</span>
+      <span class="year">—</span>
+    </div>
+
+    <h2>Certifications</h2>
+    <div style="margin-bottom: 1rem;">
+      <span class="cert-badge">PMP</span>
+      <span class="cert-badge">CSPO</span>
+      <span class="cert-badge">PSM I</span>
+      <span class="cert-badge">Salesforce Certified Business Analyst</span>
+      <span class="cert-badge">Salesforce Marketing Cloud Administrator</span>
+    </div>
+
+    <div class="footer-note">
+      <span>📋 Najeeb Ahmad · Project Manager</span>
+      <span>🔗 <a href="mailto:me.najeebahmad@gmail.com" style="color:#2563eb; text-decoration:none;">me.najeebahmad@gmail.com</a> · +91 9676987023</span>
+    </div>
+
+  </div>
+</body>
+</html>
